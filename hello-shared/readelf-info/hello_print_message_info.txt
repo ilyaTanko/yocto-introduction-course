@@ -1,0 +1,2 @@
+     6: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND print_message
+    82: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND print_message
