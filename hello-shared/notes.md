@@ -1,20 +1,18 @@
 # Toolchain
 
-Bootlin toolchain is installed in `/opt/bootlin/aarch64--glibc--stable-2024.05-1`.
-`/etc/profile.d/bootlin.sh` adds its `bin` directory to `PATH`:
-
-```sh
-export PATH="/opt/bootlin/aarch64--glibc--stable-2024.05-1/bin:$PATH"
-```
-
-When a login shell starts, `/etc/profile` loads the scripts in `/etc/profile.d/`.
-Then  `make` can find `aarch64-linux-gcc` without another export.
+This task requires the [Bootlin AArch64 toolchain](../setup.md).
 
 # Build
-   ```sh
-   make
-   ```
 
+From the repository root, build the executable and the library.
+
+```sh
+cd hello-shared
+make
+make inspect
+```
+
+`make inspect` shows the architecture of both files and the dynamic section of `build/hello`.
 
 # Run on Raspberry Pi
 
@@ -47,8 +45,18 @@ Run these commands from `hello-shared`.
 
 1. Clean and save the new build output:
 
-   ```sh
-   make clean && make > build/build.log 2>&1
+   ```bash
+   {
+       printf 'CROSS_COMPILE=%s\n' "$CROSS_COMPILE"
+       "${CROSS_COMPILE}gcc" --version &&
+       make clean &&
+       make
+   } 2>&1 | tee build.log
+   build_status=${PIPESTATUS[0]}
+   printf 'Build exit status: %d\n' "$build_status" | tee -a build.log
+   if [ "$build_status" -eq 0 ]; then
+       mv build.log build/build.log
+   fi
    ```
 
 2. Create the directories for the inspection files:
@@ -71,3 +79,4 @@ Run these commands from `hello-shared`.
    aarch64-linux-readelf -l build/hello > readelf-info/hello_loaded_info.txt
    aarch64-linux-readelf -l build/libmessage.so > readelf-info/libmessage_loaded_info.txt
    aarch64-linux-readelf -s build/hello | grep -E "print_message" > readelf-info/hello_print_message_info.txt
+   ```
