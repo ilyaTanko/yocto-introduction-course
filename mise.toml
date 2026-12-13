@@ -9,7 +9,7 @@ _.path = [".deps/bootlin/{{vars.bootlin}}/bin"]
 CROSS_COMPILE = "aarch64-linux-"
 
 [tasks.setup]
-depends = ["fetch:bootlin", "fetch:uboot"]
+depends = ["fetch:bootlin", "fetch:uboot", "fetch:raspberry-firmware"]
 
 [tasks."fetch:bootlin"]
 description = "Install the course's AArch64 toolchain in .deps/bootlin"
@@ -18,6 +18,10 @@ run = 'mise/fetch-bootlin.sh "{{vars.bootlin}}" "{{vars.bootlin_sha256}}"'
 [tasks."fetch:uboot"]
 description = "Clone the course's U-Boot release into .deps/u-boot"
 run = 'mise/fetch-uboot.sh "{{vars.uboot}}" "{{vars.uboot_commit}}"'
+
+[tasks."fetch:raspberry-firmware"]
+description = "Clone the Raspberry Pi firmware into .deps/firmware"
+run = "mise/fetch-raspberry-firmware.sh"
 
 [tasks."build:uboot"]
 description = "Configure and build 64-bit U-Boot for the Raspberry Pi 4B"

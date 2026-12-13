@@ -12,7 +12,11 @@ To fetch one dependency, run the corresponding command instead of `mise setup`.
 ```bash
 mise fetch:bootlin
 mise fetch:uboot
+mise fetch:raspberry-firmware
 ```
+
+The firmware task makes a shallow clone of the Raspberry Pi `master` branch in `.deps/firmware/`.
+Later runs reuse the checkout without updating it.
 
 To configure and build U-Boot for the Raspberry Pi 4B, run this command from the repository root.
 
