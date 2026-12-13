@@ -1,10 +1,15 @@
 # Course setup
 
-## Bootlin AArch64 toolchain
-
-mise and bash are needed. Run these commands once from the repository root.
+mise, bash, and git are needed.
 
 ```bash
 mise trust
 mise setup
+```
+
+To fetch one dependency, run the corresponding command instead of `mise setup`.
+
+```bash
+mise fetch:bootlin
+mise fetch:uboot
 ```

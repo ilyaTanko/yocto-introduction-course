@@ -1,14 +1,20 @@
 [vars]
 bootlin = "aarch64--glibc--stable-2024.05-1"
 bootlin_sha256 = "b0fad860eb94b503a56d66ca8b9ba06d2d4826943e37ebd1d7217423f6ea5bb2"
+uboot = "v2024.10"
+uboot_commit = "f919c3a889f0ec7d63a48b5d0ed064386b0980bd"
 
 [env]
 _.path = [".deps/bootlin/{{vars.bootlin}}/bin"]
 CROSS_COMPILE = "aarch64-linux-"
 
 [tasks.setup]
-depends = ["fetch:bootlin"]
+depends = ["fetch:bootlin", "fetch:uboot"]
 
 [tasks."fetch:bootlin"]
 description = "Install the course's AArch64 toolchain in .deps/bootlin"
 run = 'mise/fetch-bootlin.sh "{{vars.bootlin}}" "{{vars.bootlin_sha256}}"'
+
+[tasks."fetch:uboot"]
+description = "Clone the course's U-Boot release into .deps/u-boot"
+run = 'mise/fetch-uboot.sh "{{vars.uboot}}" "{{vars.uboot_commit}}"'
