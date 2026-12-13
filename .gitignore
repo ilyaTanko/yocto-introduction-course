@@ -1,3 +1,5 @@
 .vscode/*
 .deps/
+/02-u-boot/build/
+/02-u-boot/boot/
 

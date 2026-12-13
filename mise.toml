@@ -3,6 +3,8 @@ bootlin = "aarch64--glibc--stable-2024.05-1"
 bootlin_sha256 = "b0fad860eb94b503a56d66ca8b9ba06d2d4826943e37ebd1d7217423f6ea5bb2"
 uboot = "v2024.10"
 uboot_commit = "f919c3a889f0ec7d63a48b5d0ed064386b0980bd"
+firmware = "1.20260915"
+firmware_commit = "6f0881cba8bea8ec24956a5718714730e9936ec5"
 
 [env]
 _.path = [".deps/bootlin/{{vars.bootlin}}/bin"]
@@ -10,6 +12,10 @@ CROSS_COMPILE = "aarch64-linux-"
 
 [tasks.setup]
 depends = ["fetch:bootlin", "fetch:uboot", "fetch:raspberry-firmware"]
+
+[tasks.cleanup]
+description = "Remove all project dependencies from .deps"
+run = "mise/cleanup.sh"
 
 [tasks."fetch:bootlin"]
 description = "Install the course's AArch64 toolchain in .deps/bootlin"
@@ -20,10 +26,15 @@ description = "Clone the course's U-Boot release into .deps/u-boot"
 run = 'mise/fetch-uboot.sh "{{vars.uboot}}" "{{vars.uboot_commit}}"'
 
 [tasks."fetch:raspberry-firmware"]
-description = "Clone the Raspberry Pi firmware into .deps/firmware"
-run = "mise/fetch-raspberry-firmware.sh"
+description = "Fetch the pinned Raspberry Pi firmware release into .deps/firmware"
+run = 'mise/fetch-raspberry-firmware.sh "{{vars.firmware}}" "{{vars.firmware_commit}}"'
 
 [tasks."build:uboot"]
 description = "Configure and build 64-bit U-Boot for the Raspberry Pi 4B"
 depends = ["fetch:bootlin", "fetch:uboot"]
 run = "mise/build-uboot.sh"
+
+[tasks."prepare:boot"]
+description = "Collect the Raspberry Pi 4B boot files in 02-u-boot/boot"
+depends = ["build:uboot", "fetch:raspberry-firmware"]
+run = "mise/prepare-boot.sh"
